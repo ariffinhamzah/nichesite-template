@@ -52,7 +52,7 @@
                 const safeSlug = encodeURIComponent(a.slug || '');
                 const title = escapeHTML(a.title || '');
                 const date = escapeHTML(a.date || '');
-                return `<li class="border-b border-gray-100 pb-2"><a href="${domain}/baca.html?slug=${safeSlug}" class="text-brand-purple hover:text-brand-purple-light font-medium">${title}</a> <span class="text-xs text-slate-500">(${date})</span></li>`;
+                return `<li class="border-b border-gray-100 pb-2"><a href="${domain}/post.html?slug=${safeSlug}" class="text-brand-purple hover:text-brand-purple-light font-medium">${title}</a> <span class="text-xs text-slate-500">(${date})</span></li>`;
             }).join('');
         }
     </script>

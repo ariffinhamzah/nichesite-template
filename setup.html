@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Setup - Niche Site</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="dist/tailwind.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .step { display: none; }
+        .step.active { display: block; }
+        .color-swatch { width: 40px; height: 40px; border-radius: 8px; border: 2px solid #e2e8f0; cursor: pointer; transition: all 0.2s; }
+        .color-swatch:hover { border-color: #4B0E86; transform: scale(1.1); }
+        .color-swatch.selected { border-color: #4B0E86; box-shadow: 0 0 0 2px rgba(75,14,134,0.3); }
+        .preset-card { border: 2px solid #e2e8f0; border-radius: 12px; padding: 16px; cursor: pointer; transition: all 0.2s; }
+        .preset-card:hover { border-color: #4B0E86; background: #f5f3ff; }
+        .preset-card.selected { border-color: #4B0E86; background: #f5f3ff; box-shadow: 0 0 0 2px rgba(75,14,134,0.3); }
+        textarea.code-output { font-family: monospace; font-size: 12px; background: #1e293b; color: #4ade80; border: 1px solid #334155; border-radius: 8px; padding: 16px; width: 100%; min-height: 300px; resize: vertical; }
+    </style>
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+    <header class="bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-3xl mx-auto px-4 py-4">
+            <h1 class="text-xl font-bold text-slate-800">Setup Niche Site</h1>
+            <p class="text-sm text-slate-500">Konfigurasi site anda dalam beberapa langkah</p>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-8">
+
+        <!-- STEP 1: Pilih Template -->
+        <div id="step1" class="step active">
+            <h2 class="text-lg font-bold mb-2">Pilih Jenis Bisnes</h2>
+            <p class="text-sm text-slate-500 mb-6">Pilih template yang paling hampir dengan bisnes anda. Boleh ubah kemudian.</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                <div class="preset-card" onclick="selectPreset('affiliate')" data-preset="affiliate">
+                    <div class="text-2xl mb-2">💰</div>
+                    <div class="font-bold text-sm">Affiliate Marketing</div>
+                    <div class="text-xs text-slate-500">Promosi produk orang lain</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('education')" data-preset="education">
+                    <div class="text-2xl mb-2">📚</div>
+                    <div class="font-bold text-sm">Pendidikan</div>
+                    <div class="text-xs text-slate-500">Kursus, tutorial, ilmu</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('blog')" data-preset="blog">
+                    <div class="text-2xl mb-2">✍️</div>
+                    <div class="font-bold text-sm">Blog / Personal</div>
+                    <div class="text-xs text-slate-500">Kongsi pengalaman & tips</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('product')" data-preset="product">
+                    <div class="text-2xl mb-2">🛍️</div>
+                    <div class="font-bold text-sm">Jualan Produk</div>
+                    <div class="text-xs text-slate-500">E-fizikal, digital products</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('service')" data-preset="service">
+                    <div class="text-2xl mb-2">💼</div>
+                    <div class="font-bold text-sm">Servis / Agensi</div>
+                    <div class="text-xs text-slate-500">Freelance, agensi digital</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('review')" data-preset="review">
+                    <div class="text-2xl mb-2">⭐</div>
+                    <div class="font-bold text-sm">Review / Comparison</div>
+                    <div class="text-xs text-slate-500">Banding & ulasan produk</div>
+                </div>
+            </div>
+
+            <button onclick="goStep(2)" id="btn-step1" disabled class="bg-slate-300 text-white font-bold py-3 px-8 rounded-lg cursor-not-allowed transition">Seterusnya →</button>
+        </div>
+
+        <!-- STEP 2: Maklumat Asas -->
+        <div id="step2" class="step">
+            <h2 class="text-lg font-bold mb-2">Maklumat Laman</h2>
+            <p class="text-sm text-slate-500 mb-6">Isi maklumat asas tentang site anda.</p>
+
+            <div class="space-y-4 mb-8">
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Nama Laman / Jenama *</label>
+                    <input type="text" id="cfg-name" class="w-full border border-gray-300 rounded-lg px-4 py-2 mt-1 focus:ring-2 focus:ring-purple-500 outline-none" placeholder="cth: ReviewGadget Malaysia">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Tagline / Slogan</label>
+                    <input type="text" id="cfg-tagline" class="w-full border border-gray-300 rounded-lg px-4 py-2 mt-1 focus:ring-2 focus:ring-purple-500 outline-none" placeholder="cth: Gadget terbaik untuk anda">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Deskripsi (untuk SEO)</label>
+                    <textarea id="cfg-desc" rows="2" class="w-full border border-gray-300 rounded-lg px-4 py-2 mt-1 focus:ring-2 focus:ring-purple-500 outline-none" placeholder="Deskripsi pendek tentang site anda"></textarea>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Pautan Affiliate / Website *</label>
+                    <input type="url" id="cfg-link" class="w-full border border-gray-300 rounded-lg px-4 py-2 mt-1 focus:ring-2 focus:ring-purple-500 outline-none" placeholder="https://...">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Teks Butang CTA</label>
+                    <input type="text" id="cfg-cta" class="w-full border border-gray-300 rounded-lg px-4 py-2 mt-1 focus:ring-2 focus:ring-purple-500 outline-none" placeholder="cth: Lawat Sekarang">
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="goStep(1)" class="bg-slate-200 text-slate-700 font-bold py-3 px-6 rounded-lg transition">← Kembali</button>
+                <button onclick="goStep(3)" id="btn-step2" disabled class="bg-slate-300 text-white font-bold py-3 px-8 rounded-lg cursor-not-allowed transition">Seterusnya →</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Warna & Branding -->
+        <div id="step3" class="step">
+            <h2 class="text-lg font-bold mb-2">Warna & Branding</h2>
+            <p class="text-sm text-slate-500 mb-6">Pilih warna yang sesuai dengan jenama anda.</p>
+
+            <div class="grid grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase mb-2 block">Warna Utama (Primary)</label>
+                    <div class="flex items-center gap-3">
+                        <input type="color" id="cfg-color-primary" value="#4B0E86" class="w-12 h-12 rounded cursor-pointer border-0">
+                        <input type="text" id="cfg-color-primary-hex" value="#4B0E86" class="border border-gray-300 rounded px-3 py-2 text-sm font-mono w-28">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase mb-2 block">Warna Aksen (Accent)</label>
+                    <div class="flex items-center gap-3">
+                        <input type="color" id="cfg-color-accent" value="#FBD63E" class="w-12 h-12 rounded cursor-pointer border-0">
+                        <input type="text" id="cfg-color-accent-hex" value="#FBD63E" class="border border-gray-300 rounded px-3 py-2 text-sm font-mono w-28">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <label class="text-xs font-bold text-slate-500 uppercase mb-2 block">Preset Warna</label>
+                <div class="flex gap-3 flex-wrap">
+                    <button onclick="applyColorPreset('#4B0E86','#FBD63E')" class="color-swatch" style="background:#4B0E86" title="Purple & Gold"></button>
+                    <button onclick="applyColorPreset('#1a56db','#fbbf24')" class="color-swatch" style="background:#1a56db" title="Blue & Yellow"></button>
+                    <button onclick="applyColorPreset('#059669','#fbbf24')" class="color-swatch" style="background:#059669" title="Green & Gold"></button>
+                    <button onclick="applyColorPreset('#dc2626','#fbbf24')" class="color-swatch" style="background:#dc2626" title="Red & Yellow"></button>
+                    <button onclick="applyColorPreset('#0891b2','#fbbf24')" class="color-swatch" style="background:#0891b2" title="Teal & Gold"></button>
+                    <button onclick="applyColorPreset('#7c3aed','#fbbf24')" class="color-swatch" style="background:#7c3aed" title="Violet & Gold"></button>
+                    <button onclick="applyColorPreset('#1e293b','#f59e0b')" class="color-swatch" style="background:#1e293b" title="Dark & Amber"></button>
+                    <button onclick="applyColorPreset('#be123c','#fbbf24')" class="color-swatch" style="background:#be123c" title="Rose & Gold"></button>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <label class="text-xs font-bold text-slate-500 uppercase mb-2 block">Logo URL (optional)</label>
+                <input type="url" id="cfg-logo" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-purple-500 outline-none" placeholder="https://example.com/logo.png">
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="goStep(2)" class="bg-slate-200 text-slate-700 font-bold py-3 px-6 rounded-lg transition">← Kembali</button>
+                <button onclick="generateConfig()" class="bg-purple-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-purple-800 transition">Jana Config →</button>
+            </div>
+        </div>
+
+        <!-- STEP 4: Output -->
+        <div id="step4" class="step">
+            <h2 class="text-lg font-bold mb-2">Config Anda Sedia!</h2>
+            <p class="text-sm text-slate-500 mb-6">Copy kod di bawah dan paste ke dalam <code class="bg-slate-100 px-1 rounded">db.js</code> sebagai ganti nilai <code class="bg-slate-100 px-1 rounded">SITE_CONFIG</code>.</p>
+
+            <div class="mb-4">
+                <button onclick="copyConfig()" class="bg-green-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-700 transition text-sm">📋 Copy ke Clipboard</button>
+            </div>
+
+            <textarea id="config-output" class="code-output" readonly></textarea>
+
+            <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm">
+                <strong>Cara guna:</strong>
+                <ol class="list-decimal pl-5 mt-2 space-y-1">
+                    <li>Buka <code class="bg-blue-100 px-1 rounded">db.js</code> dalam repo anda</li>
+                    <li>Gantikan seluruh block <code class="bg-blue-100 px-1 rounded">const SITE_CONFIG = { ... };</code> dengan kod di atas</li>
+                    <li>Tambah artikel dalam array <code class="bg-blue-100 px-1 rounded">articles</code></li>
+                    <li>Run <code class="bg-blue-100 px-1 rounded">npm run build</code></li>
+                    <li>Push ke GitHub untuk deploy</li>
+                </ol>
+            </div>
+
+            <div class="mt-6 flex gap-3">
+                <button onclick="goStep(3)" class="bg-slate-200 text-slate-700 font-bold py-3 px-6 rounded-lg transition">← Kembali</button>
+                <button onclick="window.location.href='admin.html'" class="bg-purple-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-purple-800 transition">Buka Admin Panel →</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        let selectedPreset = null;
+
+        // Preset configurations
+        const PRESETS = {
+            affiliate: {
+                ctaText: "Lawat Sekarang",
+                ctaSubtext: "*Pautan affiliate",
+                heroBadge: "Pilihan Terbaik",
+                heroCta: "Lawat Sekarang (Percuma)",
+                navCta: "Lawat",
+                articleSectionTitle: "Artikel Terkini",
+                footerText: "Site ini adalah inisiatif affiliate."
+            },
+            education: {
+                ctaText: "Daftar Sekarang",
+                ctaSubtext: "*Kelas percuma tersedia",
+                heroBadge: "Belajar Secara Percuma",
+                heroCta: "Mula Belajar",
+                navCta: "Daftar",
+                articleSectionTitle: "Tutorial & Panduan",
+                footerText: "Ilmu yang dikongsi untuk semua."
+            },
+            blog: {
+                ctaText: "Ikuti Saya",
+                ctaSubtext: "*Subscribe untuk update",
+                heroBadge: "Blog Peribadi",
+                heroCta: "Baca Lagi",
+                navCta: "Subscribe",
+                articleSectionTitle: "Catatan Terkini",
+                footerText: "Dikongsi dengan ikhlas."
+            },
+            product: {
+                ctaText: "Beli Sekarang",
+                ctaSubtext: "*Penghantaran percuma",
+                heroBadge: "Produk Terlaris",
+                heroCta: "Dapatkan Sekarang",
+                navCta: "Beli",
+                articleSectionTitle: "Produk & Review",
+                footerText: "Kualiti terjamin."
+            },
+            service: {
+                ctaText: "Hubungi Kami",
+                ctaSubtext: "*Konsultasi percuma",
+                heroBadge: "Servis Profesional",
+                heroCta: "Mula Sekarang",
+                navCta: "Hubungi",
+                articleSectionTitle: "Portfolio & Tips",
+                footerText: "Perkhidmatan berkualiti tinggi."
+            },
+            review: {
+                ctaText: "Beli Melalui Kami",
+                ctaSubtext: "*Harga terbaik dijamin",
+                heroBadge: "Review Jujur",
+                heroCta: "Banding Harga",
+                navCta: "Banding",
+                articleSectionTitle: "Review Terkini",
+                footerText: "Review berdasarkan pengalaman sebenar."
+            }
+        };
+
+        // Color syncing
+        const colorPickerPrimary = document.getElementById('cfg-color-primary');
+        const colorHexPrimary = document.getElementById('cfg-color-primary-hex');
+        const colorPickerAccent = document.getElementById('cfg-color-accent');
+        const colorHexAccent = document.getElementById('cfg-color-accent-hex');
+
+        colorPickerPrimary.addEventListener('input', () => { colorHexPrimary.value = colorPickerPrimary.value; });
+        colorHexPrimary.addEventListener('input', () => { if (/^#[0-9A-Fa-f]{6}$/.test(colorHexPrimary.value)) colorPickerPrimary.value = colorHexPrimary.value; });
+        colorPickerAccent.addEventListener('input', () => { colorHexAccent.value = colorPickerAccent.value; });
+        colorHexAccent.addEventListener('input', () => { if (/^#[0-9A-Fa-f]{6}$/.test(colorHexAccent.value)) colorPickerAccent.value = colorHexAccent.value; });
+
+        function applyColorPreset(primary, accent) {
+            colorPickerPrimary.value = primary;
+            colorHexPrimary.value = primary;
+            colorPickerAccent.value = accent;
+            colorHexAccent.value = accent;
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        function selectPreset(type) {
+            selectedPreset = type;
+            document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('selected'));
+            document.querySelector('[data-preset="' + type + '"]').classList.add('selected');
+            const btn = document.getElementById('btn-step1');
+            btn.disabled = false;
+            btn.className = 'bg-purple-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-purple-800 transition';
+        }
+
+        function goStep(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + n).classList.add('active');
+            window.scrollTo(0, 0);
+
+            if (n === 3) {
+                const preset = PRESETS[selectedPreset] || PRESETS.affiliate;
+                document.getElementById('cfg-cta').placeholder = preset.ctaText;
+            }
+            if (n === 2) {
+                const btn2 = document.getElementById('btn-step2');
+                const name = document.getElementById('cfg-name').value.trim();
+                const link = document.getElementById('cfg-link').value.trim();
+                if (name && link) {
+                    btn2.disabled = false;
+                    btn2.className = 'bg-purple-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-purple-800 transition';
+                }
+            }
+        }
+
+        // Validate step 2 on input
+        ['cfg-name', 'cfg-link'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                const btn = document.getElementById('btn-step2');
+                const name = document.getElementById('cfg-name').value.trim();
+                const link = document.getElementById('cfg-link').value.trim();
+                if (name && link) {
+                    btn.disabled = false;
+                    btn.className = 'bg-purple-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-purple-800 transition';
+                } else {
+                    btn.disabled = true;
+                    btn.className = 'bg-slate-300 text-white font-bold py-3 px-8 rounded-lg cursor-not-allowed transition';
+                }
+            });
+        });
+
+        function generateConfig() {
+            const name = document.getElementById('cfg-name').value.trim() || 'My Site';
+            const tagline = document.getElementById('cfg-tagline').value.trim();
+            const desc = document.getElementById('cfg-desc').value.trim();
+            const link = document.getElementById('cfg-link').value.trim();
+            const cta = document.getElementById('cfg-cta').value.trim();
+            const logo = document.getElementById('cfg-logo').value.trim();
+            const primary = colorHexPrimary.value.replace('#', '');
+            const accent = colorHexAccent.value.replace('#', '');
+            const preset = PRESETS[selectedPreset] || PRESETS.affiliate;
+
+            const config = `const SITE_CONFIG = {
+    // === TAPAK & JENAMA ===
+    name: "${esc(name)}",
+    tagline: "${esc(tagline || preset.heroBadge)}",
+    description: "${esc(desc || name)}",
+    logo: "${esc(logo)}",
+    favicon: "",
+
+    // === PAUTAN & AFFILIATE ===
+    affiliateLink: "${esc(link)}",
+    website: "",
+    ctaText: "${esc(cta || preset.ctaText)}",
+    ctaSubtext: "${esc(preset.ctaSubtext)}",
+
+    // === TEKS HALAMAN ===
+    heroTitle: "${esc(tagline || preset.heroBadge)}",
+    heroDesc: "${esc(desc || name)}",
+    heroBadge: "${esc(preset.heroBadge)}",
+    heroCta: "${esc(preset.heroCta)}",
+    navCta: "${esc(preset.navCta)}",
+    articleSectionTitle: "${esc(preset.articleSectionTitle)}",
+    footerText: "${esc(preset.footerText)}",
+
+    // === TEMA & WARNA ===
+    colors: {
+        primary: "#${primary}",
+        primaryDark: "#${darken(primary)}",
+        primaryMid: "#${primary}",
+        primaryLight: "#${lighten(primary)}",
+        accent: "#${accent}",
+        surface: "#F8F9FA"
+    },
+
+    // === SOSIAL ===
+    social: {
+        facebook: "",
+        instagram: "",
+        twitter: "",
+        tiktok: "",
+        youtube: "",
+        whatsapp: ""
+    },
+
+    // === SEO ===
+    seo: {
+        locale: "ms_MY",
+        language: "ms",
+        ogImage: ""
+    },
+
+    // === LAIN-LAIN ===
+    author: "",
+    businessType: "${selectedPreset}",
+    footerYear: true,
+
+    // === GITHUB ===
+    githubRepo: "owner/repo-name",
+    githubBranch: "develop"
+};`;
+
+            document.getElementById('config-output').value = config;
+        }
+
+        function esc(s) {
+            return (s || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
+        }
+
+        function darken(hex) {
+            const r = Math.max(0, parseInt(hex.substr(0,2),16) - 30);
+            const g = Math.max(0, parseInt(hex.substr(2,2),16) - 30);
+            const b = Math.max(0, parseInt(hex.substr(4,2),16) - 30);
+            return r.toString(16).padStart(2,'0') + g.toString(16).padStart(2,'0') + b.toString(16).padStart(2,'0');
+        }
+
+        function lighten(hex) {
+            const r = Math.min(255, parseInt(hex.substr(0,2),16) + 40);
+            const g = Math.min(255, parseInt(hex.substr(2,2),16) + 40);
+            const b = Math.min(255, parseInt(hex.substr(4,2),16) + 40);
+            return r.toString(16).padStart(2,'0') + g.toString(16).padStart(2,'0') + b.toString(16).padStart(2,'0');
+        }
+
+        function copyConfig() {
+            const output = document.getElementById('config-output');
+            output.select();
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(output.value);
+            } else {
+                document.execCommand('copy');
+            }
+            alert('Config telah dicopy! Paste ke dalam db.js');
+        }
+    </script>
+</body>
+</html>

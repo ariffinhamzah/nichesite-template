@@ -12,7 +12,7 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* === Article body (baca.html #post-content + admin.html .mobile-preview) === */
+/* === Article body (post.html #post-content + admin.html .mobile-preview) === */
 .article-body, .mobile-preview {
   color: var(--brand-text);
   line-height: 1.8;

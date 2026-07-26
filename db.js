@@ -1,7 +1,61 @@
 const SITE_CONFIG = {
+    // === TAPAK & JENAMA ===
     name: "Think Quran",
-    affiliateLink: "https://app.thinkquran.com/?r=rodziah82", 
-    ctaText: "Cuba Think Quran Percuma"
+    tagline: "Faham Bahasa Al-Quran Dalam Masa Singkat",
+    description: "Belajar faham Al-Quran dengan mudah. Fokus pada 900 perkataan paling kerap berulang.",
+    logo: "",
+    favicon: "",
+
+    // === PAUTAN & AFFILIATE ===
+    affiliateLink: "https://app.thinkquran.com/?r=rodziah82",
+    website: "",
+    ctaText: "Cuba Think Quran Percuma",
+    ctaSubtext: "*Tiada bayaran diperlukan",
+
+    // === TEKS HALAMAN ===
+    heroTitle: "Faham Bahasa Al-Quran Dalam Masa Singkat",
+    heroDesc: "Tak perlu hafal nahu saraf yang pening. Fokus pada <strong>900 perkataan</strong> paling kerap berulang.",
+    heroBadge: "Metodologi Terbukti Berkesan",
+    heroCta: "Mula Sekarang (Percuma)",
+    navCta: "Cuba App",
+    articleSectionTitle: "Artikel Terkini",
+    footerText: "Site ini adalah inisiatif affiliate.",
+
+    // === TEMA & WARNA (hex tanpa #) ===
+    colors: {
+        primary: "#4B0E86",
+        primaryDark: "#3a0b6e",
+        primaryMid: "#6d28d9",
+        primaryLight: "#8B07F4",
+        accent: "#FBD63E",
+        surface: "#F8F9FA"
+    },
+
+    // === SOSIAL & KONTAK ===
+    social: {
+        facebook: "",
+        instagram: "",
+        twitter: "",
+        tiktok: "",
+        youtube: "",
+        whatsapp: ""
+    },
+
+    // === SEO ===
+    seo: {
+        locale: "ms_MY",
+        language: "ms",
+        ogImage: ""
+    },
+
+    // === CIPTAAN ===
+    author: "",
+    businessType: "affiliate",
+    footerYear: true,
+
+    // === GITHUB (untuk admin auto-publish) ===
+    githubRepo: "ariffinhamzah/nichesite",
+    githubBranch: "develop"
 };
 
 const articles = [

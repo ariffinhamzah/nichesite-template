@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="theme-color" content="">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ms_MY">
+    <meta property="og:site_name" content="">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="/post.html">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+    <link rel="stylesheet" href="dist/tailwind.min.css">
+    <link rel="stylesheet" href="dist/site.css">
+    <title>Artikel</title>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js" crossorigin="anonymous" defer></script>
+    <style>
+        :root {
+            --brand-primary: #4B0E86;
+            --brand-primary-dark: #3a0b6e;
+            --brand-primary-mid: #6d28d9;
+            --brand-primary-light: #8B07F4;
+            --brand-accent: #FBD63E;
+            --brand-surface: #F8F9FA;
+        }
+    </style>
+</head>
+
+<body class="bg-[var(--brand-surface)] text-slate-800 pb-24">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-2xl mx-auto px-4 py-4">
+            <a href="index.html" id="back-link" class="flex items-center text-slate-500 hover:opacity-80 font-medium transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Kembali ke Home
+            </a>
+        </div>
+    </nav>
+
+    <article class="max-w-article mx-auto px-4 py-8 bg-white min-h-screen shadow-sm mt-4 rounded-lg border border-gray-100">
+        <span id="post-date" class="text-xs font-bold uppercase tracking-wider"></span>
+        <h1 id="post-title" class="text-3xl md:text-4xl font-extrabold mt-2 mb-8 leading-tight"><noscript>Sila enable JavaScript untuk paparkan artikel.</noscript></h1>
+
+        <div id="cta-box" class="rounded-xl p-6 mb-10 text-white relative overflow-hidden shadow-lg">
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left">
+                    <p id="cta-box-title" class="font-bold text-lg"></p>
+                    <p id="cta-box-desc" class="text-sm opacity-90"></p>
+                </div>
+                <button onclick="goAffiliate()"
+                    id="cta-box-btn" class="text-sm font-bold px-6 py-3 rounded-lg shadow hover:opacity-90 transition transform hover:-translate-y-1 w-full md:w-auto">Lawat Sekarang</button>
+            </div>
+        </div>
+
+        <div id="post-content" class="article-body"></div>
+        <div id="post-error" class="hidden p-10 text-center">
+            <p class="text-slate-600 mb-4">Artikel tak jumpa.</p>
+            <a href="index.html" class="text-blue-500 underline">Balik Home</a>
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-gray-100 text-center">
+            <p id="cta-bottom-title" class="font-bold mb-4 text-slate-600"></p>
+            <button onclick="goAffiliate()"
+                id="cta-bottom-btn" class="w-full font-extrabold py-4 rounded-xl shadow-lg hover:opacity-90 transition text-lg border-b-4 active:border-b-0 active:translate-y-1">Lawat Sekarang</button>
+        </div>
+    </article>
+
+    <div id="sticky-cta"
+        class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-4 md:hidden shadow-[0_-5px_10px_rgba(0,0,0,0.05)] z-40">
+        <button onclick="goAffiliate()"
+            id="sticky-cta-btn" class="w-full text-white font-bold py-3.5 rounded-lg shadow-md hover:opacity-90">Lawat Sekarang</button>
+    </div>
+
+    <div id="admin-secret-btn" class="hidden text-center mt-4 mb-10">
+        <button onclick="editArticle()" class="text-xs text-red-600 font-bold border border-red-200 bg-red-50 px-6 py-2 rounded-full shadow-sm hover:bg-red-100 transition flex items-center justify-center mx-auto gap-2">
+            <span>🔒</span> EDIT ARTIKEL INI (ADMIN)
+        </button>
+    </div>
+
+    <script>
+        var currentArticleData = null;
+        var siteConfig = null;
+
+        var dbScript = document.createElement('script');
+        dbScript.src = 'db.js?v=' + new Date().getTime();
+
+        dbScript.onerror = () => {
+            document.getElementById('post-error').classList.remove('hidden');
+        };
+
+        dbScript.onload = function() {
+            siteConfig = (typeof SITE_CONFIG !== 'undefined') ? SITE_CONFIG : {};
+            applyConfig();
+            loadArticle();
+        };
+
+        document.head.appendChild(dbScript);
+
+        function applyConfig() {
+            const C = siteConfig;
+            const colors = C.colors || {};
+            const p = colors.primary || '#4B0E86';
+            const a = colors.accent || '#FBD63E';
+
+            // CSS vars
+            const root = document.documentElement;
+            if (colors.primary) root.style.setProperty('--brand-primary', '#' + colors.primary.replace('#',''));
+            if (colors.primaryDark) root.style.setProperty('--brand-primary-dark', '#' + colors.primaryDark.replace('#',''));
+            if (colors.primaryMid) root.style.setProperty('--brand-primary-mid', '#' + colors.primaryMid.replace('#',''));
+            if (colors.primaryLight) root.style.setProperty('--brand-primary-light', '#' + colors.primaryLight.replace('#',''));
+            if (colors.accent) root.style.setProperty('--brand-accent', '#' + colors.accent.replace('#',''));
+            if (colors.surface) root.style.setProperty('--brand-surface', '#' + colors.surface.replace('#',''));
+
+            // Meta
+            setMeta('description', C.description);
+            setMeta('theme-color', '#' + p.replace('#',''));
+            setMeta('og:site_name', C.name);
+            if (C.seo && C.seo.locale) document.documentElement.lang = C.seo.language || 'ms';
+
+            // Back link color
+            document.getElementById('back-link').style.color = '#' + p.replace('#','');
+
+            // CTA box
+            const ctaBox = document.getElementById('cta-box');
+            ctaBox.style.background = 'linear-gradient(to right, #' + p.replace('#','') + ', #' + (colors.primaryMid || '6d28d9').replace('#','') + ')';
+            document.getElementById('cta-box-title').textContent = C.ctaText || 'Lawat Sekarang';
+            document.getElementById('cta-box-title').style.color = '#' + a.replace('#','');
+
+            const ctaBoxDesc = document.getElementById('cta-box-desc');
+            ctaBoxDesc.textContent = C.ctaSubtext || '';
+            ctaBoxDesc.style.color = '#' + a.replace('#','');
+
+            const ctaBoxBtn = document.getElementById('cta-box-btn');
+            ctaBoxBtn.textContent = C.navCta || 'Lawat';
+            ctaBoxBtn.style.background = '#' + a.replace('#','');
+            ctaBoxBtn.style.color = '#' + p.replace('#','');
+
+            // Bottom CTA
+            document.getElementById('cta-bottom-title').textContent = 'Serius nak belajar?';
+            const ctaBottomBtn = document.getElementById('cta-bottom-btn');
+            ctaBottomBtn.textContent = C.ctaText || 'Lawat Sekarang';
+            ctaBottomBtn.style.background = '#' + a.replace('#','');
+            ctaBottomBtn.style.color = '#' + p.replace('#','');
+            ctaBottomBtn.style.borderBottomColor = '#' + (colors.primaryDark || '3a0b6e').replace('#','');
+
+            // Sticky CTA
+            const stickyBtn = document.getElementById('sticky-cta-btn');
+            stickyBtn.textContent = C.ctaText || 'Lawat Sekarang';
+            stickyBtn.style.background = '#' + p.replace('#','');
+
+            // Date color
+            document.getElementById('post-date').style.color = '#' + a.replace('#','');
+            document.getElementById('post-title').style.color = '#' + p.replace('#','');
+        }
+
+        function setMeta(name, content) {
+            if (!content) return;
+            let el = document.querySelector('meta[name="' + name + '"], meta[property="' + name + '"]');
+            if (el) el.setAttribute('content', content);
+        }
+
+        function loadArticle() {
+            const params = new URLSearchParams(window.location.search);
+            const currentSlug = params.get('slug');
+
+            currentArticleData = articles.find(a => a.slug === currentSlug);
+
+            if (currentArticleData) {
+                const C = siteConfig;
+                document.title = currentArticleData.title + " - " + (C.name || '');
+                document.getElementById('post-title').innerText = currentArticleData.title;
+                document.getElementById('post-date').innerText = currentArticleData.date;
+                document.getElementById('post-content').innerHTML = DOMPurify.sanitize(currentArticleData.content || '');
+                document.querySelectorAll('#post-content img').forEach(img => {
+                    if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+                    if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+                });
+            } else {
+                document.getElementById('post-content').classList.add('hidden');
+                document.getElementById('post-error').classList.remove('hidden');
+            }
+        }
+
+        function goAffiliate() {
+            if (siteConfig && siteConfig.affiliateLink) {
+                window.open(siteConfig.affiliateLink, '_blank', 'noopener,noreferrer');
+            } else {
+                alert("Link belum ditetapkan.");
+            }
+        }
+
+        function editArticle() {
+            if (!currentArticleData) {
+                alert("Artikel belum ready!");
+                return;
+            }
+            try {
+                localStorage.setItem('editData', JSON.stringify(currentArticleData));
+            } catch (e) { alert("Storage error: " + e.message); return; }
+            window.open('admin.html', '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+
+</html>

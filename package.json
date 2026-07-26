@@ -1,8 +1,8 @@
 {
-  "name": "bacalah-nichesite",
+  "name": "nichesite-generic",
   "version": "1.0.0",
   "private": true,
-  "description": "Static niche site for Think Quran affiliate marketing",
+  "description": "Generic niche site framework - content marketing for any business",
   "scripts": {
     "build:css": "tailwindcss -i ./src/input.css -o ./dist/tailwind.min.css --minify",
     "build:site": "cp ./src/site.css ./dist/site.css",

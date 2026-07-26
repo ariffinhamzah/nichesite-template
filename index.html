@@ -4,66 +4,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Belajar faham Al-Quran dengan mudah. Fokus pada 900 perkataan paling kerap berulang. Teknik terbukti berkesan dalam 15 minit sehari.">
-    <meta name="theme-color" content="#4B0E86">
+    <meta name="description" content="">
+    <meta name="theme-color" content="">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Belajar Faham Al-Quran - Cara Mudah & Cepat">
-    <meta property="og:description" content="Fokus pada 900 perkataan paling kerap berulang. Teknik terbukti berkesan.">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="">
     <meta property="og:locale" content="ms_MY">
-    <meta property="og:site_name" content="Think Quran Fan">
+    <meta property="og:site_name" content="">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Belajar Faham Al-Quran - Cara Mudah & Cepat">
-    <meta name="twitter:description" content="Fokus pada 900 perkataan paling kerap berulang. Teknik terbukti berkesan.">
+    <meta name="twitter:title" content="">
+    <meta name="twitter:description" content="">
     <link rel="canonical" href="/">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
-    <link rel="stylesheet" href="dist/tailwind.min.css" integrity="sha384-7sE5nI0qVfzlgTGoiQYi6JcCzM+CGaHs1ztFzSIzsbjGtquEgJRCxBC2xXQoZq9F" crossorigin="anonymous">
+    <link rel="stylesheet" href="dist/tailwind.min.css">
     <link rel="stylesheet" href="dist/site.css">
-    <title>Belajar Faham Al-Quran - Cara Mudah & Cepat</title>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js" integrity="sha384-cwS6YdhLI7XS60eoDiC+egV0qHp8zI+Cms46R0nbn8JrmoAzV9uFL60etMZhAnSu" crossorigin="anonymous" defer></script>
+    <title></title>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js" crossorigin="anonymous" defer></script>
     <noscript>
         <style>body { font-family: 'Inter', sans-serif; padding: 2rem; text-align: center; }</style>
         <p>Sila enable JavaScript untuk paparkan senarai artikel.</p>
     </noscript>
+    <style>
+        :root {
+            --brand-primary: #4B0E86;
+            --brand-primary-dark: #3a0b6e;
+            --brand-primary-mid: #6d28d9;
+            --brand-primary-light: #8B07F4;
+            --brand-accent: #FBD63E;
+            --brand-surface: #F8F9FA;
+        }
+    </style>
 </head>
 
-<body class="bg-brand-surface text-slate-800">
+<body class="bg-[var(--brand-surface)] text-slate-800">
 
     <nav class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
         <div class="max-w-2xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="index.html" class="font-bold text-xl text-brand-purple tracking-tight">Think<span
-                    class="text-brand-yellow">Quran</span> Fan</a>
+            <a href="index.html" id="nav-logo" class="font-bold text-xl tracking-tight"></a>
             <a href="#" onclick="goAffiliate()" rel="noopener noreferrer"
-                class="bg-brand-yellow text-brand-purple px-5 py-2 rounded-lg text-sm font-bold hover:bg-yellow-400 transition shadow-sm">Cuba
-                App</a>
+                id="nav-cta" class="text-white px-5 py-2 rounded-lg text-sm font-bold hover:opacity-90 transition shadow-sm"></a>
         </div>
     </nav>
 
-    <header class="bg-brand-purple text-white py-20 px-4 text-center relative overflow-hidden">
+    <header id="hero" class="text-white py-20 px-4 text-center relative overflow-hidden">
         <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-arabesque"></div>
 
         <div class="max-w-2xl mx-auto relative z-10">
-            <span
-                class="inline-block bg-brand-purple-light text-white text-xs font-bold px-3 py-1 rounded-full mb-4 border border-white/20">Metodologi
-                Terbukti Berkesan</span>
-            <h1 class="text-3xl md:text-5xl font-extrabold mb-6 leading-tight">Faham Bahasa Al-Quran Dalam Masa Singkat
-            </h1>
-            <p class="text-indigo-100 mb-10 text-lg md:text-xl font-light">Tak perlu hafal nahu saraf yang pening. Fokus
-                pada <span class="font-bold text-brand-yellow">900 perkataan</span> paling kerap berulang.</p>
+            <span id="hero-badge"
+                class="inline-block text-white text-xs font-bold px-3 py-1 rounded-full mb-4 border border-white/20"></span>
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-extrabold mb-6 leading-tight"></h1>
+            <p id="hero-desc" class="mb-10 text-lg md:text-xl font-light"></p>
 
             <a href="#" onclick="goAffiliate()" rel="noopener noreferrer"
-                class="inline-block bg-brand-yellow text-brand-purple font-extrabold px-8 py-4 rounded-full text-lg shadow-[0_10px_20px_rgba(0,0,0,0.2)] hover:bg-yellow-400 hover:scale-105 transition transform">Mula
-                Sekarang (Percuma)</a>
-            <p class="mt-4 text-xs text-indigo-300 opacity-80">*Tiada bayaran diperlukan</p>
+                id="hero-cta" class="inline-block font-extrabold px-8 py-4 rounded-full text-lg shadow-[0_10px_20px_rgba(0,0,0,0.2)] hover:opacity-90 hover:scale-105 transition transform"></a>
+            <p id="hero-sub" class="mt-4 text-xs opacity-80"></p>
         </div>
     </header>
 
     <main class="max-w-2xl mx-auto px-4 py-12">
         <div class="flex items-center mb-8">
-            <div class="h-8 w-1 bg-brand-purple rounded-full mr-3"></div>
-            <h2 class="text-2xl font-bold text-gray-900">Artikel Terkini</h2>
+            <div id="section-bar" class="h-8 w-1 rounded-full mr-3"></div>
+            <h2 id="section-title" class="text-2xl font-bold text-gray-900"></h2>
         </div>
 
         <div id="article-list" class="space-y-6">
@@ -71,14 +75,12 @@
     </main>
 
     <footer class="bg-slate-900 text-slate-400 py-10 text-center text-sm">
-        <p class="mb-2">&copy; <span id="year"></span> <span id="domain"></span></p>
-        <p class="text-xs text-slate-600">Site ini adalah inisiatif affiliate.</p>
+        <p class="mb-2">&copy; <span id="year"></span> <span id="footer-name"></span></p>
+        <p id="footer-text" class="text-xs text-slate-600"></p>
     </footer>
 
   <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-        document.getElementById('domain').textContent = window.location.hostname;
-
+        // === Load db.js then apply config ===
         const script = document.createElement('script');
         script.src = 'db.js?v=' + new Date().getTime();
 
@@ -89,28 +91,117 @@
         };
 
         script.onload = function() {
+            applyConfig();
+            renderArticles();
+        };
+
+        function applyConfig() {
+            const C = (typeof SITE_CONFIG !== 'undefined') ? SITE_CONFIG : {};
+            const colors = C.colors || {};
+
+            // Apply CSS custom properties
+            const root = document.documentElement;
+            if (colors.primary) root.style.setProperty('--brand-primary', '#' + colors.primary.replace('#',''));
+            if (colors.primaryDark) root.style.setProperty('--brand-primary-dark', '#' + colors.primaryDark.replace('#',''));
+            if (colors.primaryMid) root.style.setProperty('--brand-primary-mid', '#' + colors.primaryMid.replace('#',''));
+            if (colors.primaryLight) root.style.setProperty('--brand-primary-light', '#' + colors.primaryLight.replace('#',''));
+            if (colors.accent) root.style.setProperty('--brand-accent', '#' + colors.accent.replace('#',''));
+            if (colors.surface) root.style.setProperty('--brand-surface', '#' + colors.surface.replace('#',''));
+
+            const p = colors.primary || '#4B0E86';
+            const a = colors.accent || '#FBD63E';
+
+            // Meta tags
+            document.title = (C.name || '') + ' - ' + (C.tagline || '');
+            setMeta('description', C.description);
+            setMeta('theme-color', '#' + p.replace('#',''));
+            setMeta('og:title', C.heroTitle || C.tagline || C.name);
+            setMeta('og:description', C.description);
+            setMeta('og:site_name', C.name);
+            setMeta('og:image', C.seo && C.seo.ogImage);
+            setMeta('twitter:title', C.heroTitle || C.tagline || C.name);
+            setMeta('twitter:description', C.description);
+            if (C.seo && C.seo.locale) document.documentElement.lang = C.seo.language || 'ms';
+
+            // Favicon
+            if (C.favicon) {
+                let link = document.querySelector("link[rel~='icon']");
+                if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
+                link.href = C.favicon;
+            }
+
+            // Nav
+            const logoEl = document.getElementById('nav-logo');
+            if (C.logo) {
+                logoEl.innerHTML = '<img src="' + escapeHTML(C.logo) + '" alt="' + escapeHTML(C.name) + '" class="h-8">';
+            } else {
+                logoEl.innerHTML = escapeHTML(C.name || 'MySite');
+            }
+            logoEl.style.color = '#' + p.replace('#','');
+
+            const navCta = document.getElementById('nav-cta');
+            navCta.textContent = C.navCta || 'Lawat';
+            navCta.style.background = '#' + a.replace('#','');
+
+            // Hero
+            const hero = document.getElementById('hero');
+            hero.style.background = '#' + p.replace('#','');
+
+            document.getElementById('hero-badge').textContent = C.heroBadge || '';
+            document.getElementById('hero-title').innerHTML = C.heroTitle || C.tagline || '';
+            document.getElementById('hero-desc').innerHTML = C.heroDesc || C.description || '';
+
+            const heroCta = document.getElementById('hero-cta');
+            heroCta.textContent = C.heroCta || C.ctaText || 'Lawat Sekarang';
+            heroCta.style.background = '#' + a.replace('#','');
+            heroCta.style.color = '#' + p.replace('#','');
+
+            document.getElementById('hero-sub').textContent = C.ctaSubtext || '';
+            document.getElementById('hero-sub').style.color = '#' + a.replace('#','');
+
+            // Section
+            document.getElementById('section-title').textContent = C.articleSectionTitle || 'Artikel Terkini';
+            document.getElementById('section-bar').style.background = '#' + p.replace('#','');
+
+            // Footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+            document.getElementById('footer-name').textContent = C.name || window.location.hostname;
+            document.getElementById('footer-text').textContent = C.footerText || '';
+        }
+
+        function setMeta(name, content) {
+            if (!content) return;
+            let el = document.querySelector('meta[name="' + name + '"], meta[property="' + name + '"]');
+            if (el) el.setAttribute('content', content);
+        }
+
+        function renderArticles() {
             const listContainer = document.getElementById('article-list');
             if (!Array.isArray(articles) || articles.length === 0) {
                 listContainer.innerHTML = '<p class="text-slate-500 text-center">Tiada artikel lagi.</p>';
                 return;
             }
+            const C = (typeof SITE_CONFIG !== 'undefined') ? SITE_CONFIG : {};
+            const p = (C.colors && C.colors.primary) || '#4B0E86';
+            const a = (C.colors && C.colors.accent) || '#FBD63E';
+
             const sorted = articles.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
             const cards = sorted.map(article => {
                 const safeSlug = encodeURIComponent(article.slug || '');
                 return `
-                    <a href="baca.html?slug=${safeSlug}" rel="noopener noreferrer" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition border border-gray-100 group relative overflow-hidden">
-                        <div class="absolute top-0 left-0 w-1 h-full bg-brand-yellow opacity-0 group-hover:opacity-100 transition"></div>
-                        <h3 class="text-xl font-bold text-brand-purple mb-2 group-hover:text-brand-purple-light transition">${escapeHTML(article.title || '')}</h3>
+                    <a href="post.html?slug=${safeSlug}" rel="noopener noreferrer" class="block bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition border border-gray-100 group relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-full opacity-0 group-hover:opacity-100 transition" style="background:${a}"></div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:opacity-80 transition" style="color:${p}">${escapeHTML(article.title || '')}</h3>
                         <p class="text-slate-600 mb-4 text-sm line-clamp-2 leading-relaxed">${escapeHTML(article.desc || '')}</p>
-                        <span class="inline-flex items-center text-xs font-bold text-brand-purple uppercase tracking-wider group-hover:underline">
+                        <span class="inline-flex items-center text-xs font-bold uppercase tracking-wider group-hover:underline" style="color:${p}">
                             Baca Artikel
                             <svg aria-hidden="true" class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </span>
                     </a>
                 `;
             }).join('');
-            listContainer.innerHTML = DOMPurify.sanitize(cards, { ADD_ATTR: ['target', 'rel'], ALLOWED_TAGS: ['a', 'div', 'h3', 'p', 'span', 'svg', 'path'] });
-        };
+            listContainer.innerHTML = DOMPurify.sanitize(cards, { ADD_ATTR: ['target', 'rel', 'style'], ALLOWED_TAGS: ['a', 'div', 'h3', 'p', 'span', 'svg', 'path'] });
+        }
 
         document.head.appendChild(script);
 
@@ -118,7 +209,7 @@
             if (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.affiliateLink) {
                 window.open(SITE_CONFIG.affiliateLink, '_blank', 'noopener,noreferrer');
             } else {
-                alert("Sabar jap, tengah loading...");
+                alert("Link belum ditetapkan.");
             }
         }
     </script>

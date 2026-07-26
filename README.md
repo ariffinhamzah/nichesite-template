@@ -5,7 +5,7 @@ Projek ini adalah laman web statik yang direka untuk mempromosikan aplikasi "Thi
 ## Struktur Fail
 
 *   **`index.html`**: Halaman utama yang menyenaraikan semua artikel terkini dari `db.js`.
-*   **`baca.html`**: Halaman untuk membaca artikel penuh. Ia mengambil kandungan berdasarkan parameter `?slug=...` di URL.
+*   **`post.html`**: Halaman untuk membaca artikel penuh. Ia mengambil kandungan berdasarkan parameter `?slug=...` di URL.
 *   **`admin.html`**: Panel admin untuk menulis dan menyunting artikel. Dilindungi oleh Cloudflare Access.
 *   **`db.js`**: "Pangkalan Data" projek. Mengandungi `SITE_CONFIG` dan array `articles`.
 *   **`dist/tailwind.min.css`**: CSS Tailwind prebuilt (auto-generated, jangan edit manual).
@@ -91,7 +91,7 @@ Buka `https://<your-site>.pages.dev/admin.html` di browser (ideally *incognito* 
 
 ### Nota Penting
 
-*   **Path `/admin.html` sahaja** dilindungi. `index.html` dan `baca.html` kekal awam — visitor biasa boleh baca artikel tanpa login.
+*   **Path `/admin.html` sahaja** dilindungi. `index.html` dan `post.html` kekal awam — visitor biasa boleh baca artikel tanpa login.
 *   **Free plan limit:** sehingga **50 users** dan **jumlah session** tanpa had. Cukup untuk kegunaan peribadi / tim kecil.
 *   **Cache browser:** Selepas setup, mungkin perlu logout dari Cloudflare Access dulu sebelum test (`https://<your-site>.pages.dev/cdn-cgi/access/logout`).
 *   **Backup access:** Jika hilang akses ke email admin, log masuk ke Cloudflare dashboard terus untuk ubah policy.
