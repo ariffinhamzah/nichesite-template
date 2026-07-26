@@ -54,7 +54,7 @@ const SITE_CONFIG = {
     footerYear: true,
 
     // === GITHUB (untuk admin auto-publish) ===
-    githubRepo: "ariffinhamzah/nichesite",
+    githubRepo: "ariffinhamzah/nichesite-template",
     githubBranch: "develop"
 };
 
