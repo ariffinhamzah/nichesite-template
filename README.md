@@ -22,7 +22,7 @@ Dua cara: **(A) Auto-publish dari admin** (recommended, perlu GitHub PAT) atau *
 
 ### Cara A: Auto-Publish dari Admin (Recommended)
 
-1.  Buka `https://thinkquran.inovasisaya.my/admin.html` (login via Cloudflare Access).
+1.  Buka `https://nichesite.inovasisaya.my/admin.html` (login via Cloudflare Access).
 2.  Setup PAT (one-time): klik ⚙️ → paste GitHub PAT dengan scope `repo` → Save → Test.
 3.  Tulis artikel dalam Quill editor.
 4.  Klik **Generate & Publish** → auto-commit ke `develop` branch.
@@ -135,12 +135,12 @@ Projek ini di-deploy di **Cloudflare Pages** dengan **Git Flow branching model**
 
 ### Branch Structure
 
-*   **`main`** = **Production**. Cloudflare Pages auto-deploy dari branch ni. URL: `https://thinkquran.inovasisaya.my/`
+*   **`main`** = **Production**. Cloudflare Pages auto-deploy dari branch ni. URL: `https://nichesite.inovasisaya.my/`
 *   **`develop`** = **Staging**. Admin auto-publish ke branch ni. Cloudflare akan auto-deploy preview URL untuk setiap push. TIDAK affect production sehingga di-merge ke main.
 
 ### Auto-Publish Flow (Admin Panel)
 
-1.  Login ke `https://thinkquran.inovasisaya.my/admin.html` (gated by Cloudflare Access).
+1.  Login ke `https://nichesite.inovasisaya.my/admin.html` (gated by Cloudflare Access).
 2.  Setup PAT (one-time): klik ⚙️ → paste GitHub PAT dengan scope `repo` → Save → Test.
 3.  Tulis artikel → klik **Generate & Publish** → commit auto-ke `develop` branch.
 4.  Cloudflare auto-deploy preview URL (~30s). Boleh verify artikel di preview URL.
